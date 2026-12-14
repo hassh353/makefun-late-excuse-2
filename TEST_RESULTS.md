@@ -1,42 +1,55 @@
-# Test results — late-excuse-2
+# Test Results — The Funniest One-Line Late Excuse
 
-All results below are from real local runs on 2026-12-14 (WIB), after the
-competition opened (07:10 WIB).
+Run locally in the post-opening rewrite session, from the project
+folder `projects/late-excuse-2/`.
 
 ## Run 1
 
-Command: `python3 main.py` (in the project folder)
+Command:
+
+```bash
+python3 main.py
+```
 
 Output:
 
-```
+```text
 Sorry I'm late — I took a shortcut through my apartment and got lost between the couch and my shoes.
+wrote /output/entry.txt (100 characters, 20 words)
 ```
 
-Verification (Python, reading the written file back):
+Verification of `/output/entry.txt`:
 
-- File written: `/output/entry.txt` (the `/output` path was writable, so
-  the `./entry.txt` fallback was not used)
-- Content: `Sorry I'm late — I took a shortcut through my apartment and got lost between the couch and my shoes.`
-- Characters: 100 (gate: 1–160) ✅
+- Exists: yes (`./entry.txt` fallback was not needed and was not created)
+- Content, exactly:
+  `Sorry I'm late — I took a shortcut through my apartment and got lost between the couch and my shoes.`
+- Characters: 100 (gate: 1–160) — pass
 - Words: 20
-- Bytes (UTF-8): 102 (the em dash is 3 bytes)
-- Not only white space ✅, single line ✅, single sentence (one full stop,
-  at the end) ✅
-- Local gate asserts in `main.py` passed (no AssertionError) ✅
+- UTF-8 bytes: 102 (the em dash is multi-byte) — decodes cleanly as UTF-8
+- Terminal punctuation count (`.`, `!`, `?`): 1, at the end — one sentence, pass
+- Newlines in entry: none — single line, pass
 
-Candidate measurements (same script): 80/16, 100/18, 100/20, 80/15 and
-78/16 characters/words for candidates 1–5 in TRANSCRIPT.md — all inside
-the 160-character gate.
+## Run 2 (after a small comment edit in `main.py`)
 
-## Run 2 (after a small comment edit to main.py)
+A one-line comment about the joke's scale-collapse humour was added
+to the `main.py` docstring, then the program was run again:
 
-The module docstring was extended by one line, then `python3 main.py`
-was run again. Output was identical, and the read-back check printed:
-
-```
-OK chars=100 words=20 bytes=102
-Sorry I'm late — I took a shortcut through my apartment and got lost between the couch and my shoes.
+```bash
+python3 main.py
 ```
 
-Deterministic across both runs ✅
+Output was identical to Run 1 (same entry, 100 characters, 20 words,
+written to `/output/entry.txt`), and an independent gate check
+(`1 <= len <= 160`, exactly one `.`, no newline) passed.
+
+## Other checks
+
+- `LICENSE` first line: `SPDX-License-Identifier: MIT` — pass
+- `README.md` contains 3 `make.fun/badge` URLs (competition,
+  `rank.svg`, `reward.svg` for `hassh353/makefun-late-excuse-2`),
+  each linking to the bounty page with UTM parameters — pass
+
+## Result
+
+All local gate checks pass. No repo was created and nothing was
+submitted by this builder session.
